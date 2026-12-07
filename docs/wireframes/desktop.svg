@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#444">
+  <title>Low-fidelity wireframe: desktop Home page (1440 px wide, scaled)</title>
+  <rect x="0.5" y="0.5" width="959" height="619" fill="#fff" stroke="#999"/>
+  <!-- rail -->
+  <rect x="0.5" y="0.5" width="220" height="619" fill="#f2f2f2" stroke="#999"/>
+  <text x="24" y="44" font-size="18" font-weight="bold">Dastan</text>
+  <text x="24" y="66" font-size="18" font-weight="bold">Karbuzov</text>
+  <g font-size="14">
+    <rect x="16" y="98" width="188" height="28" fill="#ddd"/>
+    <text x="28" y="117">Home  (current)</text>
+    <text x="28" y="149">Education</text>
+    <text x="28" y="177">Projects</text>
+    <text x="28" y="205">Activities</text>
+    <text x="28" y="233">Plans</text>
+    <text x="28" y="261">Contact</text>
+  </g>
+  <line x1="24" y1="290" x2="196" y2="290" stroke="#bbb"/>
+  <text x="24" y="316" font-size="12">Language</text>
+  <rect x="24" y="326" width="52" height="26" fill="#fff" stroke="#888"/><text x="34" y="344">ҚАЗ</text>
+  <rect x="82" y="326" width="52" height="26" fill="#fff" stroke="#888"/><text x="92" y="344">РУС</text>
+  <rect x="140" y="326" width="52" height="26" fill="#fff" stroke="#888"/><text x="150" y="344">ENG</text>
+  <rect x="24" y="366" width="110" height="26" fill="#fff" stroke="#888"/><text x="36" y="384">Theme toggle</text>
+  <!-- main -->
+  <text x="270" y="78" font-size="38" font-weight="bold">Dastan Karbuzov</text>
+  <text x="270" y="108" font-size="16">Role line: CS student at KBTU and ML engineering intern</text>
+  <rect x="270" y="124" width="520" height="10" fill="#ddd"/>
+  <rect x="270" y="142" width="500" height="10" fill="#ddd"/>
+  <rect x="270" y="160" width="440" height="10" fill="#ddd"/>
+  <text x="790" y="170" font-size="11">summary ≤ 66 ch</text>
+  <!-- specimen -->
+  <rect x="270" y="196" width="620" height="170" fill="#f6f6f6" stroke="#999"/>
+  <text x="290" y="222" font-weight="bold">The text I work with</text>
+  <text x="290" y="262" font-size="22">Сәлеметсіз бе, карта заблокирована</text>
+  <text x="290" y="292" font-size="22">болып қалды, can you help pls? rakhmet</text>
+  <line x1="290" y1="268" x2="438" y2="268" stroke="#555" stroke-width="2"/>
+  <line x1="444" y1="270" x2="680" y2="270" stroke="#555" stroke-width="2" stroke-dasharray="1 0"/>
+  <line x1="444" y1="274" x2="680" y2="274" stroke="#555" stroke-width="1"/>
+  <line x1="460" y1="298" x2="660" y2="298" stroke="#555" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="290" y="324" font-size="12">Legend: ── Kazakh   ══ Russian   ┄┄ English   ∿∿ Kazakh in Latin letters</text>
+  <rect x="290" y="336" width="560" height="8" fill="#ddd"/>
+  <text x="855" y="344" font-size="11">caption</text>
+  <!-- now -->
+  <text x="270" y="400" font-weight="bold" font-size="16">Right now</text>
+  <line x1="270" y1="412" x2="890" y2="412" stroke="#ccc"/>
+  <text x="270" y="434">Studying</text><rect x="400" y="425" width="300" height="10" fill="#ddd"/>
+  <line x1="270" y1="446" x2="890" y2="446" stroke="#ccc"/>
+  <text x="270" y="468">Working</text><rect x="400" y="459" width="260" height="10" fill="#ddd"/>
+  <line x1="270" y1="480" x2="890" y2="480" stroke="#ccc"/>
+  <text x="270" y="502">Building</text><rect x="400" y="493" width="280" height="10" fill="#ddd"/>
+  <rect x="270" y="526" width="150" height="38" fill="#666"/><text x="292" y="550" fill="#fff">See my projects</text>
+  <rect x="432" y="526" width="130" height="38" fill="#fff" stroke="#666"/><text x="456" y="550">Get in touch</text>
+  <line x1="270" y1="588" x2="890" y2="588" stroke="#ccc"/>
+  <text x="270" y="606" font-size="11">Footer: authorship note · source code · privacy</text>
+</svg>

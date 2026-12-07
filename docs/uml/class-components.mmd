@@ -1,0 +1,90 @@
+%% Class / component diagram: build-time modules and browser-side modules (NFR-07)
+classDiagram
+    direction LR
+
+    class ContentFile {
+        <<JSON>>
+        +meta
+        +ui
+        +nav
+        +pages
+    }
+    class SharedContent {
+        <<JSON>>
+        +languages[]
+        +pages[]
+        +files
+        +links
+        +stacks
+        +skills
+        +specimen[]
+    }
+    class Build {
+        <<build.mjs>>
+        +loadContent(lang) Content
+        +validate(all) void
+        +renderAll() void
+        +writeRoot() void
+        +write404() void
+        +writeHtaccess() void
+        +writeSitemap() void
+        +copyAssets() void
+    }
+    class Layout {
+        <<templates/layout.mjs>>
+        +page(ctx, body) string
+        +head(ctx) string
+        +rail(ctx) string
+        +languageSwitcher(ctx) string
+        +footer(ctx) string
+    }
+    class Pages {
+        <<templates/pages.mjs>>
+        +home(ctx) string
+        +education(ctx) string
+        +projects(ctx) string
+        +activities(ctx) string
+        +plans(ctx) string
+        +contact(ctx) string
+    }
+    class Html {
+        <<templates/html.mjs>>
+        +esc(value) string
+        +html(strings, values) SafeHtml
+        +raw(string) SafeHtml
+    }
+    class StaticPage {
+        <<dist/lang/*.html>>
+    }
+    class MainJs {
+        <<assets/js/main.js>>
+        +initMenu()
+        +initTheme()
+        +rememberLanguage()
+        +revealEmail()
+    }
+    class ContactJs {
+        <<assets/js/contact.js>>
+        +validate(form) Error[]
+        +buildMailto(values) string
+        +showErrors(errors)
+    }
+    class RootJs {
+        <<assets/js/root.js>>
+        +chooseLanguage() string
+    }
+    class ThemeInitJs {
+        <<assets/js/theme-init.js>>
+    }
+
+    Build ..> ContentFile : reads 3
+    Build ..> SharedContent : reads
+    Build --> Pages : calls
+    Pages --> Layout : wraps body
+    Pages ..> Html : escapes with
+    Layout ..> Html : escapes with
+    Build --> StaticPage : writes 18 + root + 404
+    StaticPage ..> MainJs : loads
+    StaticPage ..> ThemeInitJs : loads in head
+    StaticPage ..> ContactJs : contact page only
+    StaticPage ..> RootJs : root page only

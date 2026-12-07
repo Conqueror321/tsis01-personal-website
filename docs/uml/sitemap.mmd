@@ -1,0 +1,16 @@
+%% Sitemap: every page links to all six pages in its language and to the same page in the other two languages
+flowchart TD
+    ROOT["/ (root)<br/>language choice"] --> KK["/kk/"]
+    ROOT --> RU["/ru/"]
+    ROOT --> EN["/en/"]
+    NF["404.html<br/>3 languages"] -.-> KK & RU & EN
+    subgraph PAGES["Same six pages in every language folder"]
+        H[index.html<br/>Home] --- E[education.html<br/>Education]
+        E --- P[projects.html<br/>Projects]
+        P --- A[activities.html<br/>Activities]
+        A --- PL[plans.html<br/>Plans]
+        PL --- C[contact.html<br/>Contact + privacy]
+    end
+    KK --> PAGES
+    RU --> PAGES
+    EN --> PAGES

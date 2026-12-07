@@ -1,0 +1,33 @@
+%% Sequence diagram: language switching and root redirect (FR-08, FR-09, AC-03, AC-04)
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser
+    participant R as root.js
+    participant LS as localStorage
+    participant S as Web server (InfinityFree)
+    participant M as main.js
+
+    V->>B: open https://site/
+    B->>S: GET /index.html
+    S-->>B: root page (3 plain language links + root.js)
+    B->>R: run
+    R->>LS: getItem("lang")
+    alt saved language exists
+        LS-->>R: "ru"
+    else nothing saved or storage blocked
+        LS-->>R: null / exception
+        R->>B: read navigator.languages
+        B-->>R: ["en-US", "en"]
+        R->>R: first supported of kk, ru, en, else "kk"
+    end
+    R->>B: location.replace("/ru/index.html")
+    B->>S: GET /ru/index.html
+    S-->>B: Russian home page (lang="ru")
+
+    Note over V,B: Later, on /ru/projects.html
+    V->>B: click "Қазақша" in the switcher
+    B->>M: click event on a[hreflang="kk"]
+    M->>LS: setItem("lang", "kk")
+    B->>S: GET /kk/projects.html (same page, other folder)
+    S-->>B: Kazakh projects page (lang="kk")

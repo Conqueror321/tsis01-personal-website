@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 620" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#444">
+  <title>Low-fidelity wireframe: mobile Home page and open menu (360 px wide)</title>
+  <!-- phone 1 -->
+  <rect x="10.5" y="10.5" width="230" height="600" rx="14" fill="#fff" stroke="#999"/>
+  <rect x="10.5" y="10.5" width="230" height="48" rx="14" fill="#f2f2f2" stroke="#999"/>
+  <text x="26" y="40" font-weight="bold">Dastan Karbuzov</text>
+  <rect x="172" y="22" width="56" height="26" fill="#fff" stroke="#888"/><text x="182" y="40">Menu</text>
+  <text x="26" y="96" font-size="26" font-weight="bold">Dastan</text>
+  <text x="26" y="126" font-size="26" font-weight="bold">Karbuzov</text>
+  <text x="26" y="150" font-size="12">Role line</text>
+  <rect x="26" y="162" width="196" height="8" fill="#ddd"/>
+  <rect x="26" y="176" width="186" height="8" fill="#ddd"/>
+  <rect x="26" y="190" width="150" height="8" fill="#ddd"/>
+  <rect x="26" y="214" width="198" height="150" fill="#f6f6f6" stroke="#999"/>
+  <text x="38" y="236" font-weight="bold" font-size="12">The text I work with</text>
+  <text x="38" y="264" font-size="16">Сәлеметсіз бе, карта</text>
+  <text x="38" y="286" font-size="16">заблокирована болып</text>
+  <text x="38" y="308" font-size="16">қалды, can you help</text>
+  <text x="38" y="330" font-size="16">pls? rakhmet</text>
+  <text x="38" y="352" font-size="10">legend + caption</text>
+  <text x="26" y="392" font-weight="bold">Right now</text>
+  <rect x="26" y="404" width="196" height="8" fill="#ddd"/>
+  <rect x="26" y="420" width="176" height="8" fill="#ddd"/>
+  <rect x="26" y="436" width="186" height="8" fill="#ddd"/>
+  <rect x="26" y="462" width="198" height="36" fill="#666"/><text x="76" y="485" fill="#fff">See my projects</text>
+  <rect x="26" y="508" width="198" height="36" fill="#fff" stroke="#666"/><text x="84" y="531">Get in touch</text>
+  <text x="26" y="584" font-size="11">Footer</text>
+  <!-- phone 2: menu open -->
+  <rect x="280.5" y="10.5" width="230" height="600" rx="14" fill="#fff" stroke="#999"/>
+  <rect x="280.5" y="10.5" width="230" height="48" rx="14" fill="#f2f2f2" stroke="#999"/>
+  <text x="296" y="40" font-weight="bold">Dastan Karbuzov</text>
+  <rect x="436" y="22" width="62" height="26" fill="#fff" stroke="#888"/><text x="443" y="40">Close</text>
+  <g font-size="16">
+    <rect x="292" y="72" width="206" height="34" fill="#ddd"/>
+    <text x="304" y="95">Home  (current)</text>
+    <text x="304" y="135">Education</text>
+    <text x="304" y="171">Projects</text>
+    <text x="304" y="207">Activities</text>
+    <text x="304" y="243">Plans</text>
+    <text x="304" y="279">Contact</text>
+  </g>
+  <line x1="296" y1="300" x2="494" y2="300" stroke="#bbb"/>
+  <text x="304" y="326" font-size="12">Language</text>
+  <rect x="304" y="336" width="58" height="34" fill="#fff" stroke="#888"/><text x="316" y="358">ҚАЗ</text>
+  <rect x="368" y="336" width="58" height="34" fill="#fff" stroke="#888"/><text x="380" y="358">РУС</text>
+  <rect x="432" y="336" width="58" height="34" fill="#fff" stroke="#888"/><text x="444" y="358">ENG</text>
+  <rect x="304" y="386" width="130" height="34" fill="#fff" stroke="#888"/><text x="318" y="408">Theme toggle</text>
+  <text x="296" y="470" font-size="11">Panel covers content; Esc or Close</text>
+  <text x="296" y="486" font-size="11">returns focus to the Menu button.</text>
+  <text x="296" y="502" font-size="11">Touch targets ≥ 44 px.</text>
+</svg>
