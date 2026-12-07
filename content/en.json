@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "lang": "en",
+    "siteName": "Dastan Karbuzov",
+    "ogLocale": "en_US"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "menuOpen": "Menu",
+    "menuClose": "Close menu",
+    "navLabel": "Main",
+    "languageLabel": "Language",
+    "themeToDark": "Dark theme",
+    "themeToLight": "Light theme",
+    "footerNote": "Written by Dastan Karbuzov, built with an AI coding assistant and checked by hand.",
+    "footerSource": "Source code",
+    "footerPrivacy": "Privacy",
+    "external": "opens on another site",
+    "updated": "Last updated: December 2026"
+  },
+  "nav": {
+    "home": "Home",
+    "education": "Education",
+    "projects": "Projects",
+    "activities": "Activities",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "pages": {
+    "home": {
+      "title": "Dastan Karbuzov — CS student at KBTU, ML engineering intern",
+      "description": "Personal website of Dastan Karbuzov: Computer Science student at Kazakh-British Technical University, ML engineering intern and competitive programmer.",
+      "heading": "Dastan Karbuzov",
+      "role": "Computer Science student at KBTU and ML engineering intern",
+      "summary": "I study Computer Science at Kazakh-British Technical University in Almaty. At work I build text classifiers for customer messages written in Kazakh, Russian and everything in between. In my free time I solve contest problems in C++ and ship apps of my own.",
+      "specimenHeading": "The text I work with",
+      "specimenCaption": "Customer messages rarely stay in one language. This made-up example mixes Kazakh, Russian, English and Kazakh typed in Latin letters, the kind of text my classifier has to route to the right support team.",
+      "specimenLegend": {
+        "kk": "Kazakh",
+        "ru": "Russian",
+        "en": "English",
+        "lat": "Kazakh in Latin letters"
+      },
+      "nowHeading": "Right now",
+      "now": [
+        { "label": "Studying", "text": "BSc Computer Science at KBTU, graduating in 2028" },
+        { "label": "Working", "text": "ML Engineer Intern at Freedom AI Labs" },
+        { "label": "Building", "text": "AL140, an iOS app for UNT exam preparation" }
+      ],
+      "ctaProjects": "See my projects",
+      "ctaContact": "Get in touch"
+    },
+    "education": {
+      "title": "Education — Dastan Karbuzov",
+      "description": "Education of Dastan Karbuzov: BSc Computer Science at Kazakh-British Technical University (KBTU), previous high school and completed subjects.",
+      "heading": "Education",
+      "intro": "Where I studied and what I have learned so far.",
+      "timelineHeading": "Path",
+      "kbtu": {
+        "name": "Kazakh-British Technical University (KBTU)",
+        "place": "Almaty, Kazakhstan",
+        "degree": "Bachelor of Science in Computer Science",
+        "period": "Expected graduation: June 2028",
+        "text": "Computer Science at KBTU combines mathematics, algorithms and software engineering. Most courses are taught in English and finish with a team project or a programming exam."
+      },
+      "school": {
+        "name": "TODO_HIGH_SCHOOL_NAME",
+        "place": "TODO_HIGH_SCHOOL_CITY",
+        "degree": "Secondary education",
+        "period": "Graduated in 2024",
+        "text": "This is where I started competitive programming and decided to study Computer Science."
+      },
+      "subjectsHeading": "Completed subjects",
+      "subjectsIntro": "A selection of courses I have finished at KBTU, with what each one taught me.",
+      "subjects": [
+        { "name": "Programming Principles I", "text": "Python fundamentals: variables, control flow, functions and working with files." },
+        { "name": "Programming Principles II", "text": "Larger Python programs: data structures, modules, basic object-oriented code and small projects." },
+        { "name": "Discrete Mathematics", "text": "Logic, sets, combinatorics, graphs and how to write a proof." },
+        { "name": "Calculus I", "text": "Limits, derivatives and integrals of functions of one variable." },
+        { "name": "Linear Algebra", "text": "Matrices, vector spaces and eigenvalues, the maths behind most machine learning." },
+        { "name": "Object-Oriented Programming", "text": "Classes, inheritance, interfaces and design principles for code that is easy to change." },
+        { "name": "Algorithms and Data Structures", "text": "Complexity analysis, sorting, trees, graphs and dynamic programming." },
+        { "name": "Databases", "text": "Relational modelling, SQL queries, normalisation and transactions." },
+        { "name": "Web Development", "text": "How the browser and the server work together: HTML, CSS, JavaScript and a web framework." }
+      ],
+      "currentHeading": "Studying now",
+      "current": "Software Engineering. This website is my individual project for the course: requirements, design, tests and launch included."
+    },
+    "projects": {
+      "title": "Projects and experience — Dastan Karbuzov",
+      "description": "Projects and internships of Dastan Karbuzov: multilingual text classification at Freedom AI Labs, speech-to-text at the National Bank of Kazakhstan, the AL140 iOS app and more.",
+      "heading": "Projects and experience",
+      "intro": "What I have built, at work and on my own. Links appear only where the work is public.",
+      "experienceHeading": "Work experience",
+      "experience": [
+        {
+          "id": "freedom",
+          "org": "Freedom AI Labs",
+          "role": "ML Engineer Intern",
+          "period": "November 2026 — present",
+          "place": "Almaty",
+          "points": [
+            "Building a classifier that routes customer requests to the right support team. Requests mix Kazakh, Russian, code-switched and Latin-script text with typos.",
+            "Designed the evaluation around macro-F1 for each language and script, with scenario-level splits and a sealed holdout set.",
+            "Generate synthetic training data with open-weight LLMs and add realistic noise: transliteration, wrong keyboard layout and typos.",
+            "Compare a TF-IDF and logistic regression baseline with fine-tuned XLM-R, mmBERT and BGE-M3. Uncertain requests go to a human operator.",
+            "Selected from about 150 applicants after an assessment of three Kaggle machine learning tasks."
+          ]
+        },
+        {
+          "id": "nbk",
+          "org": "National Bank of Kazakhstan",
+          "role": "AI/ML Engineer Intern",
+          "period": "July — September 2026",
+          "place": "Almaty",
+          "points": [
+            "Built a React Native (Expo) app from scratch for the bank's web services, with MinIO file storage.",
+            "Benchmarked speech-to-text models by word error rate to choose the production model.",
+            "Built a transcription service: a speech-to-text engine followed by an LLM step that formats the text.",
+            "Designed the app's interface and turned the designs into working mobile screens."
+          ]
+        }
+      ],
+      "projectsHeading": "Projects",
+      "projects": [
+        {
+          "id": "al140",
+          "name": "AL140",
+          "kind": "iOS app, founder and sole engineer",
+          "points": [
+            "An app for preparing for the UNT, Kazakhstan's national university entrance exam. Launched on the App Store in November 2026; in its first eight days it gained 30 registered users and 5 paying subscribers.",
+            "A study assistant answers questions from a 110,000-token textbook and cites its sources. I chose the model by comparing accuracy, response speed and cost.",
+            "Real-time one-on-one quiz duels, spaced-repetition flashcards, sync between devices and subscriptions."
+          ]
+        },
+        {
+          "id": "zyvera",
+          "name": "Zyvera",
+          "kind": "Web app for AI-generated courses",
+          "points": [
+            "Generates course syllabi and lesson content with an AI pipeline orchestrated on the server.",
+            "Payments, enrolment and premium lessons with Stripe and Clerk.",
+            "Deployed on Vercel with a Postgres database on Neon."
+          ]
+        },
+        {
+          "id": "site",
+          "name": "This website",
+          "kind": "Course project, Software Engineering",
+          "points": [
+            "A static site in three languages, generated from one content file per language by a small Node.js script.",
+            "Checked with automated tests for links, translations and accessibility before every release."
+          ],
+          "linkText": "Source code on GitHub"
+        }
+      ],
+      "stackLabel": "Technologies",
+      "skillsHeading": "Skills",
+      "skills": {
+        "languages": "Programming languages",
+        "ml": "Machine learning and NLP",
+        "frameworks": "Frameworks",
+        "cloud": "Cloud and data"
+      }
+    },
+    "activities": {
+      "title": "Achievements and activities — Dastan Karbuzov",
+      "description": "Achievements, extracurricular activities and hobbies of Dastan Karbuzov: Codeforces Candidate Master, ICPC 2026 Kazakhstan Regional honourable mention.",
+      "heading": "Achievements and activities",
+      "intro": "Competitive programming takes most of my time outside study and work.",
+      "achievementsHeading": "Achievements",
+      "achievements": [
+        { "title": "Codeforces Candidate Master", "detail": "Peak rating 1991. Strongest topics: dynamic programming, segment trees and graph theory in C++." },
+        { "title": "ICPC Kazakhstan Regional Contest 2026", "detail": "Honourable mention, November 2026." },
+        { "title": "LeetCode", "detail": "Top 10% in the global contest ranking." },
+        { "title": "Proggy-Buggy programming contest", "detail": "32nd place out of 467 teams." }
+      ],
+      "extraHeading": "Extracurricular activities",
+      "extra": [
+        { "title": "ICPC team training", "detail": "Practice contests with my team: one computer, three people, five hours." },
+        { "title": "Online contests", "detail": "Regular rated rounds on Codeforces and LeetCode." },
+        { "title": "Building my own products", "detail": "Designing, coding and launching apps such as AL140 outside my courses." }
+      ],
+      "hobbiesHeading": "Hobbies",
+      "hobbies": [
+        { "title": "Sport", "detail": "Regular workouts keep my head clear between contests and deadlines." },
+        { "title": "Reading", "detail": "Books and technical articles, especially about machine learning and language technology." },
+        { "title": "Algorithmic puzzles", "detail": "Solving problems just for fun, not only for rating." }
+      ]
+    },
+    "plans": {
+      "title": "Future plans — Dastan Karbuzov",
+      "description": "Future study and career plans of Dastan Karbuzov: machine learning and language technology for Kazakh.",
+      "heading": "Plans",
+      "intro": "Where I want to go next, in order.",
+      "steps": [
+        { "when": "2027", "title": "Ship the classifier", "text": "Take the multilingual classifier from experiments to production and learn how models behave with real users." },
+        { "when": "2027", "title": "Go deeper into ML and NLP", "text": "Choose machine learning and natural language processing electives at KBTU and keep reading research papers." },
+        { "when": "2027 — 2028", "title": "Keep competing", "text": "Reach the Master rank on Codeforces and qualify for the next ICPC stage with my team." },
+        { "when": "2028", "title": "Graduate from KBTU", "text": "Finish my Computer Science degree with a thesis related to language technology." },
+        { "when": "After 2028", "title": "Work on language technology", "text": "Become an ML engineer who builds tools that work as well in Kazakh as they do in English." }
+      ]
+    },
+    "contact": {
+      "title": "Contact — Dastan Karbuzov",
+      "description": "How to contact Dastan Karbuzov: e-mail, LinkedIn and GitHub. Includes the privacy statement of this website.",
+      "heading": "Contact",
+      "intro": "E-mail and LinkedIn are the fastest ways to reach me. I answer questions about internships, projects and studies.",
+      "linksHeading": "Professional links",
+      "emailLabel": "E-mail",
+      "emailFallback": "dastan.k06g (at) gmail.com",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "formHeading": "Write a message",
+      "formIntro": "The form opens your own mail app with the message filled in. Nothing is sent to or stored on this website.",
+      "fields": {
+        "name": "Your name",
+        "email": "Your e-mail",
+        "message": "Message"
+      },
+      "submit": "Write e-mail",
+      "subjectPrefix": "Message from the website",
+      "errors": {
+        "summary": "Please correct the fields marked below.",
+        "nameRequired": "Enter your name.",
+        "nameLong": "Name must be at most 80 characters.",
+        "emailRequired": "Enter your e-mail address.",
+        "emailInvalid": "Enter an e-mail address like name@example.com.",
+        "messageRequired": "Enter a message.",
+        "messageShort": "Message must be at least 10 characters.",
+        "messageLong": "Message must be at most 2000 characters."
+      },
+      "success": "Your mail app should open now. If it doesn't, write to the address above.",
+      "privacyHeading": "Privacy",
+      "privacy": [
+        "This site sets no cookies of its own and uses no analytics or trackers. Fonts and scripts are served from this site only.",
+        "Your language and theme choices are saved in your browser's local storage (keys lang and theme) and never leave your device.",
+        "The contact form does not send anything to a server. It only opens your mail app, and you decide whether to send the e-mail.",
+        "The free hosting provider, InfinityFree, sets one technical cookie to block bots and may keep standard server logs (IP address, time and requested page).",
+        "I publish only information I am comfortable sharing: no phone number, home address, grades or documents."
+      ]
+    },
+    "notFound": {
+      "title": "Page not found — Dastan Karbuzov",
+      "description": "The page you requested does not exist.",
+      "heading": "Page not found",
+      "text": "This address does not exist. It may have been mistyped or moved.",
+      "back": "Go to the home page"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$comment": "Language-neutral facts. Every claim here must match the resume (docs/03-content-privacy.md). Prose lives in kk.json / ru.json / en.json.",
+  "siteUrl": "https://dastan-karbuzov.free.nf",
+  "languages": [
+    { "code": "kk", "name": "Қазақша", "short": "ҚАЗ" },
+    { "code": "ru", "name": "Русский", "short": "РУС" },
+    { "code": "en", "name": "English", "short": "ENG" }
+  ],
+  "defaultLanguage": "kk",
+  "pages": ["home", "education", "projects", "activities", "plans", "contact"],
+  "files": {
+    "home": "index.html",
+    "education": "education.html",
+    "projects": "projects.html",
+    "activities": "activities.html",
+    "plans": "plans.html",
+    "contact": "contact.html"
+  },
+  "links": {
+    "github": "https://github.com/Conqueror321",
+    "linkedin": "https://www.linkedin.com/in/dastan-karbuzov",
+    "repository": "https://github.com/Conqueror321/tsis01-personal-website",
+    "email": { "user": "dastan.k06g", "domain": "gmail.com" }
+  },
+  "specimen": [
+    { "text": "Сәлеметсіз бе,", "script": "kk" },
+    { "text": "карта заблокирована", "script": "ru" },
+    { "text": "болып қалды,", "script": "kk" },
+    { "text": "can you help pls?", "script": "en" },
+    { "text": "rakhmet", "script": "lat" }
+  ],
+  "stacks": {
+    "freedom": ["Python", "PyTorch", "Hugging Face Transformers", "scikit-learn", "XLM-R", "mmBERT", "BGE-M3"],
+    "nbk": ["React Native (Expo)", "TypeScript", "MinIO", "Speech-to-Text", "LLM APIs"],
+    "al140": ["React Native (Expo)", "TypeScript", "Cloudflare Workers", "D1", "Durable Objects", "OpenRouter", "RevenueCat"],
+    "zyvera": ["Next.js", "React", "Tailwind CSS", "Drizzle", "Neon", "Clerk", "Stripe", "Gemini API"],
+    "site": ["HTML", "CSS", "JavaScript", "Node.js", "Playwright", "axe-core"]
+  },
+  "skills": {
+    "languages": ["Python", "TypeScript", "JavaScript", "C++", "SQL", "HTML/CSS"],
+    "ml": ["PyTorch", "Hugging Face Transformers", "scikit-learn", "LLM APIs (Gemini, OpenRouter)"],
+    "frameworks": ["React", "React Native (Expo)", "Next.js", "Node.js", "FastAPI"],
+    "cloud": ["Cloudflare Workers", "D1", "Durable Objects", "PostgreSQL", "SQLite", "Vercel", "MinIO", "Git", "GitHub"]
+  }
+}
