@@ -4,7 +4,7 @@ import { readFile, writeFile, mkdir, rm, cp, readdir, stat } from 'node:fs/promi
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { html } from './templates/html.mjs';
-import { bareDocument } from './templates/layout.mjs';
+import { bareDocument, barePrompt } from './templates/layout.mjs';
 import { pages, notFound, rootChooser } from './templates/pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -142,7 +142,7 @@ export async function write404(all, shared) {
     assets: '/assets',
     deferScripts: ['main.js'],
     bodyClass: 'bare-page bare-page--404',
-    body: html`<h1 class="display">404</h1>\n${blocks}`,
+    body: html`${barePrompt()}\n<h1 class="display display--404">404</h1>\n${blocks}`,
   });
   await write('404.html', doc);
 }

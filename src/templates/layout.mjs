@@ -1,5 +1,5 @@
-// Shared page frame: <head>, skip link, rail (desktop) / top bar + panel (mobile),
-// navigation, language switcher, theme toggle and footer. One DOM, restyled by CSS.
+// Shared page frame: <head>, skip link, sticky top bar (prompt, problem tabs, language switcher,
+// theme toggle; on phones the last three live in a menu panel) and footer. One DOM, restyled by CSS.
 import { html, raw } from './html.mjs';
 
 /** External link: HTTPS only, rel="noopener noreferrer", hidden hint for screen readers. */
@@ -10,6 +10,19 @@ export function externalLink(href, text, ui, className = '') {
 
 function absoluteUrl(shared, lang, file) {
   return `${shared.siteUrl.replace(/\/$/, '')}/${lang}/${file}`;
+}
+
+/**
+ * Fonts this page certainly renders, preloaded so they arrive with the CSS. Golos Text uses
+ * font-display: optional (E04): without a preload its files are discovered too late and a first visit
+ * keeps the fallback for the whole page. Fira Code (tabs, switcher "ҚАЗ | РУС") needs all three subsets
+ * on every page; Golos Text needs Cyrillic only for kk/ru and Cyrillic Extended only for kk.
+ */
+function fontPreloads(lang, assets) {
+  const files = ['fira-code-latin', 'fira-code-cyrillic', 'fira-code-cyrillic-ext', 'golos-text-latin'];
+  if (lang === 'kk' || lang === 'ru') files.push('golos-text-cyrillic');
+  if (lang === 'kk') files.push('golos-text-cyrillic-ext');
+  return files.map((f) => html`<link rel="preload" href="${assets}/fonts/${f}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n`);
 }
 
 export function head(ctx) {
@@ -29,7 +42,7 @@ export function head(ctx) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${p.title}</title>
 <meta name="description" content="${p.description}">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <link rel="canonical" href="${absoluteUrl(shared, lang, file)}">
 ${alternates}<link rel="alternate" hreflang="x-default" href="${shared.siteUrl.replace(/\/$/, '')}/">
 <meta property="og:type" content="website">
@@ -39,7 +52,7 @@ ${alternates}<link rel="alternate" hreflang="x-default" href="${shared.siteUrl.r
 <meta property="og:url" content="${absoluteUrl(shared, lang, file)}">
 <meta property="og:locale" content="${t.meta.ogLocale}">
 ${ogAlternates}<link rel="icon" href="${assets}/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${assets}/css/site.css">
+${fontPreloads(lang, assets)}<link rel="stylesheet" href="${assets}/css/site.css">
 <script src="${assets}/js/theme-init.js"></script>
 <script src="${assets}/js/main.js" defer></script>
 ${extraScripts}`;
@@ -53,28 +66,50 @@ export function languageSwitcher(ctx, { prefix = '../', file = ctx.file } = {}) 
     return html`<li><a href="${prefix}${l.code}/${file}" hreflang="${l.code}" lang="${l.code}" data-save-lang="${l.code}"${current ? raw(' aria-current="true"') : ''}><span class="switcher__short" aria-hidden="true">${l.short}</span><span class="visually-hidden">${l.name}</span></a></li>`;
   });
   return html`<nav class="switcher" aria-labelledby="switcher-label">
-<p class="rail__label" id="switcher-label">${t.ui.languageLabel}</p>
+<p class="switcher__label" id="switcher-label">${t.ui.languageLabel}</p>
 <ul class="switcher__list">${items}</ul>
 </nav>`;
 }
 
-export function rail(ctx) {
+/** Problem letter of a page: home is the star, the others are A, B, C… in the order of shared.pages. */
+export function problemKey(shared, pageId) {
+  const i = shared.pages.indexOf(pageId);
+  return i <= 0 ? '' : String.fromCharCode(64 + i);
+}
+
+/** Five-point star drawn inline (the glyph is not in the Fira Code subsets). */
+export const STAR = raw('<svg class="icon icon--star" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1.2l2 4.3 4.7.6-3.5 3.2.9 4.6L8 11.6l-4.1 2.3.9-4.6L1.3 6.1 6 5.5z"/></svg>');
+
+/** Terminal prompt: language-neutral data, decorative (aria-hidden). The home page shows ~/{lang}. */
+export function prompt(ctx) {
+  const { lang, pageId, file } = ctx;
+  const path = pageId === 'home' ? `~/${lang}` : `~/${lang}/${file.replace(/\.html$/, '')}`;
+  return html`<p class="prompt" aria-hidden="true"><span class="prompt__host">dastan@kbtu:</span><span class="prompt__path">${path}</span><span class="prompt__sign">$</span><span class="prompt__caret"></span></p>`;
+}
+
+/** The same prompt on the pages without a top bar (root chooser, 404). */
+export function barePrompt() {
+  return raw('<p class="prompt prompt--bare" aria-hidden="true"><span class="prompt__host">dastan@kbtu:</span><span class="prompt__path">~</span><span class="prompt__sign">$</span><span class="prompt__caret"></span></p>');
+}
+
+export function topbar(ctx) {
   const { shared, t, pageId } = ctx;
   const links = shared.pages.map((id) => {
     const current = id === pageId;
-    return html`<li><a href="${shared.files[id]}"${current ? raw(' aria-current="page"') : ''}>${t.nav[id]}</a></li>`;
+    const key = id === 'home' ? STAR : problemKey(shared, id);
+    return html`<li><a href="${shared.files[id]}"${current ? raw(' aria-current="page"') : ''}><span class="tabs__key" aria-hidden="true">${key}</span><span class="tabs__label">${t.nav[id]}</span></a></li>`;
   });
-  return html`<header class="rail">
-<div class="rail__bar">
-<a class="rail__name" href="${shared.files.home}">${t.meta.siteName}</a>
+  return html`<header class="topbar">
+<div class="topbar__inner">
+${prompt(ctx)}
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-panel" data-label-open="${t.ui.menuOpen}" data-label-close="${t.ui.menuClose}">${t.ui.menuOpen}</button>
-</div>
-<div class="rail__panel" id="site-panel">
-<nav class="site-nav" aria-label="${t.ui.navLabel}">
-<ul class="site-nav__list">${links}</ul>
+<div class="topbar__panel" id="site-panel">
+<nav class="tabs" aria-label="${t.ui.navLabel}">
+<ul class="tabs__list">${links}</ul>
 </nav>
 ${languageSwitcher(ctx)}
-<button class="theme-toggle" type="button" data-label-dark="${t.ui.themeToDark}" data-label-light="${t.ui.themeToLight}">${t.ui.themeToDark}</button>
+<button class="theme-toggle" type="button" data-label-dark="${t.ui.themeToDark}" data-label-light="${t.ui.themeToLight}">${t.ui.themeToLight}</button>
+</div>
 </div>
 </header>`;
 }
@@ -91,7 +126,7 @@ export function footer(ctx) {
 </footer>`;
 }
 
-/** A full language page: head + skip link + rail + main + footer. */
+/** A full language page: head + skip link + top bar + main + footer. */
 export function page(ctx, body) {
   return html`<!doctype html>
 <html lang="${ctx.lang}">
@@ -99,14 +134,12 @@ export function page(ctx, body) {
 ${head(ctx)}</head>
 <body>
 <a class="skip-link" href="#main">${ctx.t.ui.skip}</a>
-<div class="shell">
-${rail(ctx)}
-<div class="column">
+${topbar(ctx)}
+<div class="container">
 <main id="main" tabindex="-1">
 ${body}
 </main>
 ${footer(ctx)}
-</div>
 </div>
 </body>
 </html>
@@ -114,7 +147,7 @@ ${footer(ctx)}
 }
 
 /**
- * A standalone page without the rail (root language chooser, 404).
+ * A standalone page without the top bar (root language chooser, 404).
  * `assets` is the URL prefix of the assets folder ("assets" or "/assets").
  */
 export function bareDocument({ lang, title, description, assets, headScripts = [], deferScripts = [], bodyClass, body }) {
@@ -124,7 +157,7 @@ export function bareDocument({ lang, title, description, assets, headScripts = [
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
-${description ? html`<meta name="description" content="${description}">\n` : ''}<meta name="color-scheme" content="light dark">
+${description ? html`<meta name="description" content="${description}">\n` : ''}<meta name="color-scheme" content="dark light">
 <link rel="icon" href="${assets}/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${assets}/css/site.css">
 <script src="${assets}/js/theme-init.js"></script>

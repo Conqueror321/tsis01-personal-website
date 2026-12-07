@@ -17,7 +17,11 @@
     "footerPrivacy": "Privacy",
     "external": "opens on another site",
     "updated": "Last updated: December 2026",
-    "chooseLanguage": "Choose a language"
+    "chooseLanguage": "Choose a language",
+    "verdictAccepted": "Accepted",
+    "verdictRunning": "Running",
+    "verdictSubmit": "Submit",
+    "verdictTesting": "Testing…"
   },
   "nav": {
     "home": "Home",
@@ -49,7 +53,24 @@
         { "label": "Building", "text": "AL140, an iOS app for UNT exam preparation" }
       ],
       "ctaProjects": "See my projects",
-      "ctaContact": "Get in touch"
+      "ctaContact": "Get in touch",
+      "standingsHeading": "Standings",
+      "standingsCaption": "My profile as a contest: each problem is a page",
+      "colProblem": "Problem",
+      "colVerdict": "Verdict",
+      "colDetails": "Details",
+      "rating": "rating 1991 (max)",
+      "badge": "Candidate Master",
+      "testLabel": "Test 1",
+      "inputLabel": "Input",
+      "outputLabel": "Output",
+      "details": {
+        "education": "KBTU, 2028",
+        "projects": "2 internships, 3 projects",
+        "activities": "ICPC 2026, Codeforces 1991",
+        "plans": "2027 → after 2028",
+        "contact": "E-mail, LinkedIn, GitHub"
+      }
     },
     "education": {
       "title": "Education — Dastan Karbuzov",
@@ -244,7 +265,7 @@
     "notFound": {
       "title": "Page not found — Dastan Karbuzov",
       "description": "The page you requested does not exist.",
-      "heading": "Page not found",
+      "heading": "Wrong answer on test 404",
       "text": "This address does not exist. It may have been mistyped or moved.",
       "back": "Go to the home page"
     }

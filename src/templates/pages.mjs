@@ -1,7 +1,7 @@
 // One render function per page. Each turns content into semantic HTML and wraps it with the layout.
 // No visible text lives here: everything comes from content/*.json (AGENTS.md).
 import { html, raw, jsonForScript } from './html.mjs';
-import { page, externalLink } from './layout.mjs';
+import { page, externalLink, problemKey, barePrompt } from './layout.mjs';
 
 // The `lang` attribute for each specimen script; Latin-script Kazakh is still Kazakh.
 const SCRIPT_LANG = { kk: 'kk', ru: 'ru', en: 'en', lat: 'kk' };
@@ -20,9 +20,37 @@ function meta(parts) {
   }</p>`;
 }
 
-function pageHeader(p) {
-  return html`<h1 class="page-title">${p.heading}</h1>
-${p.intro ? html`<p class="lede">${p.intro}</p>` : ''}`;
+// Marks drawn inline: ✓, → and friends are not in the Fira Code subsets. Decorative, hidden from assistive tech.
+const CHECK = raw('<svg class="icon icon--check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+const CLOCK = raw('<svg class="icon icon--clock" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.75V8l2.25 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+const UPLOAD = raw('<svg class="icon icon--upload" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 10.5V2.75M4.75 6L8 2.75 11.25 6M2.75 13.25h10.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+const ARROW = raw('<svg class="icon icon--arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+
+/** Each page is a problem of the contest; its verdict says how far it has come. */
+const VERDICTS = { education: 'accepted', projects: 'accepted', activities: 'accepted', plans: 'running', contact: 'submit' };
+
+function verdictLabel(ui, kind) {
+  return { accepted: ui.verdictAccepted, running: ui.verdictRunning, submit: ui.verdictSubmit }[kind];
+}
+
+/** The verdict as a small inline label; "Submit" is a link (to the contact page or to its form). */
+function verdict(ui, kind, className, submitHref) {
+  const label = verdictLabel(ui, kind);
+  if (kind === 'submit') return html`<a class="${className} ${className}--submit" href="${submitHref}">${UPLOAD}${label}</a>`;
+  return html`<span class="${className} ${className}--${kind}">${kind === 'accepted' ? CHECK : CLOCK}${label}</span>`;
+}
+
+/** Problem statement header: "A. Education" (the letter is CSS-generated from data-problem) + verdict chip. */
+function pageHeader(ctx, p) {
+  const { shared, t, pageId } = ctx;
+  const kind = VERDICTS[pageId];
+  return html`<div class="statement">
+<div class="statement__head">
+<h1 class="page-title" data-problem="${problemKey(shared, pageId)}">${p.heading}</h1>
+${kind ? html`<p class="statement__verdict">${verdict(t.ui, kind, 'chip', '#form-title')}</p>` : ''}
+</div>
+${p.intro ? html`<p class="lede">${p.intro}</p>` : ''}
+</div>`;
 }
 
 function bulletList(points) {
@@ -31,7 +59,15 @@ function bulletList(points) {
 
 function stackLine(label, stack) {
   if (!stack) throw new Error(`Missing shared.stacks entry for label "${label}"`);
-  return html`<p class="entry__stack"><span class="entry__label">${label}:</span> ${stack.join(', ')}</p>`;
+  return html`<div class="entry__stack"><p class="entry__label">${label}</p><ul class="tags">${stack.map((item) => html`<li>${item}</li>`)}</ul></div>`;
+}
+
+/** Submission panel header: name, then role or kind, then period and place. */
+function entryHead(id, name, parts) {
+  return html`<header class="entry__head">
+<h3 id="entry-${id}">${name}</h3>
+${meta(parts)}
+</header>`;
 }
 
 /** Last four-digit year in a period string, used as the timeline's date label. */
@@ -55,22 +91,54 @@ export function home(ctx) {
     ([script, label]) =>
       html`<li class="legend__item legend__item--${script}"><span class="legend__sample" aria-hidden="true"></span>${label}</li>`,
   );
-  const body = html`<div class="intro">
-<h1 class="display">${p.heading}</h1>
+  // Standings: one row per page after Home, lettered A, B, C… like contest problems.
+  const rows = shared.pages.slice(1).map((id) => {
+    const kind = VERDICTS[id];
+    const judged = kind !== 'submit';
+    return html`<tr>
+<td class="standings__key">${problemKey(shared, id)}</td>
+<th class="standings__problem" scope="row"><a href="${shared.files[id]}">${t.nav[id]}</a></th>
+<td class="standings__verdict"${judged ? html` data-testing="${t.ui.verdictTesting}"` : ''}>${verdict(t.ui, kind, 'verdict', shared.files.contact)}</td>
+<td class="standings__details">${p.details[id]}</td>
+</tr>`;
+  });
+  const body = html`<div class="hero">
+<h1 class="hero__name">${p.heading}</h1>
 <p class="role">${p.role}</p>
+<p class="rating"><span class="rating__value">${p.rating}</span> <span class="badge">${p.badge}</span></p>
 <p class="lede">${p.summary}</p>
 </div>
+<section class="section" aria-labelledby="standings-title">
+<h2 id="standings-title">${p.standingsHeading}</h2>
+<table class="standings">
+<caption>${p.standingsCaption}</caption>
+<thead>
+<tr><th class="standings__key" scope="col">#</th><th scope="col">${p.colProblem}</th><th scope="col">${p.colVerdict}</th><th class="standings__details" scope="col">${p.colDetails}</th></tr>
+</thead>
+<tbody>
+${rows}
+</tbody>
+</table>
+</section>
 <section class="section" aria-labelledby="specimen-title">
 <h2 id="specimen-title">${p.specimenHeading}</h2>
-<figure class="specimen">
+<figure class="testcase">
+<p class="testcase__title">${p.testLabel}</p>
+<div class="testcase__block">
+<p class="testcase__label">${p.inputLabel}</p>
 <p class="specimen__text">${tokens.map((tok, i) => (i ? html` ${tok}` : tok))}</p>
+</div>
+<div class="testcase__block">
+<p class="testcase__label">${p.outputLabel}</p>
+<p class="testcase__output">${ARROW}<code>${shared.specimenOutput}</code></p>
+</div>
 <ul class="legend">${legend}</ul>
 <figcaption class="specimen__caption">${p.specimenCaption}</figcaption>
 </figure>
 </section>
 <section class="section" aria-labelledby="now-title">
 <h2 id="now-title">${p.nowHeading}</h2>
-${facts(p.now.map((row) => [row.label, row.text]))}
+${facts(p.now.map((row) => [row.label, row.text]), 'facts facts--now')}
 </section>
 <p class="actions">
 <a class="button button--primary" href="${shared.files.projects}">${p.ctaProjects}</a>
@@ -92,7 +160,7 @@ ${meta([inst.degree, inst.place, inst.period])}
 </div>
 </li>`;
   });
-  const body = html`${pageHeader(p)}
+  const body = html`${pageHeader(ctx, p)}
 <section class="section" aria-labelledby="path-title">
 <h2 id="path-title">${p.timelineHeading}</h2>
 <ol class="timeline">
@@ -116,19 +184,21 @@ export function projects(ctx) {
   const p = t.pages.projects;
   const experience = p.experience.map(
     (job) => html`<article class="entry" aria-labelledby="entry-${job.id}">
-<h3 id="entry-${job.id}">${job.org}</h3>
-${meta([job.role, job.period, job.place])}
+${entryHead(job.id, job.org, [job.role, job.period, job.place])}
+<div class="entry__body">
 ${bulletList(job.points)}
 ${stackLine(p.stackLabel, shared.stacks[job.id])}
+</div>
 </article>`,
   );
   const projectEntries = p.projects.map(
     (proj) => html`<article class="entry" aria-labelledby="entry-${proj.id}">
-<h3 id="entry-${proj.id}">${proj.name}</h3>
-${meta([proj.kind])}
+${entryHead(proj.id, proj.name, [proj.kind])}
+<div class="entry__body">
 ${bulletList(proj.points)}
 ${stackLine(p.stackLabel, shared.stacks[proj.id])}
 ${proj.id === 'site' ? html`<p class="entry__link">${externalLink(shared.links.repository, proj.linkText, t.ui)}</p>` : ''}
+</div>
 </article>`,
   );
   const skills = Object.entries(p.skills).map(([key, label]) => {
@@ -136,7 +206,7 @@ ${proj.id === 'site' ? html`<p class="entry__link">${externalLink(shared.links.r
     if (!list) throw new Error(`Missing shared.skills.${key}`);
     return [label, list.join(', ')];
   });
-  const body = html`${pageHeader(p)}
+  const body = html`${pageHeader(ctx, p)}
 <section class="section" aria-labelledby="experience-title">
 <h2 id="experience-title">${p.experienceHeading}</h2>
 ${experience}
@@ -158,7 +228,7 @@ export function activities(ctx) {
 <h2 id="${id}-title">${heading}</h2>
 ${facts(items.map((item) => [item.title, item.detail]))}
 </section>`;
-  const body = html`${pageHeader(p)}
+  const body = html`${pageHeader(ctx, p)}
 ${group('achievements', p.achievementsHeading, p.achievements)}
 ${group('extra', p.extraHeading, p.extra)}
 ${group('hobbies', p.hobbiesHeading, p.hobbies)}`;
@@ -176,7 +246,7 @@ export function plans(ctx) {
 </div>
 </li>`,
   );
-  const body = html`${pageHeader(p)}
+  const body = html`${pageHeader(ctx, p)}
 <ol class="timeline timeline--plans">
 ${steps}
 </ol>`;
@@ -196,7 +266,7 @@ export function contact(ctx) {
   const p = t.pages.contact;
   const { email } = shared.links;
   const i18n = { errors: p.errors, subjectPrefix: p.subjectPrefix, success: p.success };
-  const body = html`${pageHeader(p)}
+  const body = html`${pageHeader(ctx, p)}
 <section class="section" aria-labelledby="links-title">
 <h2 id="links-title">${p.linksHeading}</h2>
 ${facts([
@@ -264,7 +334,8 @@ export function rootChooser(all, shared) {
   const heading = [...names].map(
     ([name, code], i) => html`${i ? ' ' : ''}<span class="${i ? 'bare__alt' : 'bare__name'}" lang="${code}">${name}</span>`,
   );
-  return html`<h1 class="display">${heading}</h1>
+  return html`${barePrompt()}
+<h1 class="display">${heading}</h1>
 <p class="bare__prompt">${prompts}</p>
 <ul class="bare__choices">${items}</ul>`;
 }

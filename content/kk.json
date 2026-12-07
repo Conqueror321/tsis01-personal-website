@@ -17,7 +17,11 @@
     "footerPrivacy": "Құпиялылық",
     "external": "басқа сайтта ашылады",
     "updated": "Жаңартылған күні: 2026 жылғы желтоқсан",
-    "chooseLanguage": "Тілді таңдаңыз"
+    "chooseLanguage": "Тілді таңдаңыз",
+    "verdictAccepted": "Қабылданды",
+    "verdictRunning": "Орындалуда",
+    "verdictSubmit": "Жіберу",
+    "verdictTesting": "Тексерілуде…"
   },
   "nav": {
     "home": "Басты бет",
@@ -49,7 +53,24 @@
         { "label": "Жасап жатырмын", "text": "AL140 — ҰБТ-ға дайындалуға арналған iOS қосымшасы" }
       ],
       "ctaProjects": "Жобаларымды көру",
-      "ctaContact": "Маған жазу"
+      "ctaContact": "Маған жазу",
+      "standingsHeading": "Турнирлік кесте",
+      "standingsCaption": "Профилім контест ретінде: әр есеп — бір бет",
+      "colProblem": "Есеп",
+      "colVerdict": "Вердикт",
+      "colDetails": "Толығырақ",
+      "rating": "рейтинг 1991 (ең жоғары)",
+      "badge": "Candidate Master",
+      "testLabel": "1-тест",
+      "inputLabel": "Кіріс деректері",
+      "outputLabel": "Шығыс деректері",
+      "details": {
+        "education": "ҚБТУ, 2028",
+        "projects": "2 тағылымдама, 3 жоба",
+        "activities": "ICPC 2026, Codeforces 1991",
+        "plans": "2027 → 2028 жылдан кейін",
+        "contact": "Пошта, LinkedIn, GitHub"
+      }
     },
     "education": {
       "title": "Білім — Дастан Карбузов",
@@ -244,7 +265,7 @@
     "notFound": {
       "title": "Бет табылмады — Дастан Карбузов",
       "description": "Сұралған бет жоқ.",
-      "heading": "Бет табылмады",
+      "heading": "404-тестте қате жауап",
       "text": "Мұндай мекенжай жоқ. Мүмкін, қате терілген немесе бет басқа жерге ауыстырылған.",
       "back": "Басты бетке өту"
     }

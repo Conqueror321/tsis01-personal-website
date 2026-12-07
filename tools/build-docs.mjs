@@ -56,10 +56,10 @@ body { font-family: "Golos Text", "Helvetica Neue", Arial, sans-serif; font-size
 @font-face { font-family: "Golos Text"; src: url("${pathToFileUrl('src/assets/fonts/golos-text-latin-wght-normal.woff2')}") format("woff2"); font-weight: 400 700; unicode-range: U+0000-00FF,U+2000-206F; }
 @font-face { font-family: "Golos Text"; src: url("${pathToFileUrl('src/assets/fonts/golos-text-cyrillic-wght-normal.woff2')}") format("woff2"); font-weight: 400 700; unicode-range: U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
 @font-face { font-family: "Golos Text"; src: url("${pathToFileUrl('src/assets/fonts/golos-text-cyrillic-ext-wght-normal.woff2')}") format("woff2"); font-weight: 400 700; unicode-range: U+0460-052F; }
-@font-face { font-family: "Literata"; src: url("${pathToFileUrl('src/assets/fonts/literata-latin-wght-normal.woff2')}") format("woff2"); font-weight: 400 700; unicode-range: U+0000-00FF,U+2000-206F; }
-@font-face { font-family: "Literata"; src: url("${pathToFileUrl('src/assets/fonts/literata-cyrillic-wght-normal.woff2')}") format("woff2"); font-weight: 400 700; unicode-range: U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
-@font-face { font-family: "Literata"; src: url("${pathToFileUrl('src/assets/fonts/literata-cyrillic-ext-wght-normal.woff2')}") format("woff2"); font-weight: 400 700; unicode-range: U+0460-052F; }
-h1, h2, h3 { font-family: "Literata", Georgia, serif; line-height: 1.2; color: #1B1E2B; break-after: avoid; }
+@font-face { font-family: "Fira Code"; src: url("${pathToFileUrl('src/assets/fonts/fira-code-latin-wght-normal.woff2')}") format("woff2"); font-weight: 300 700; unicode-range: U+0000-00FF,U+2000-206F; }
+@font-face { font-family: "Fira Code"; src: url("${pathToFileUrl('src/assets/fonts/fira-code-cyrillic-wght-normal.woff2')}") format("woff2"); font-weight: 300 700; unicode-range: U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: "Fira Code"; src: url("${pathToFileUrl('src/assets/fonts/fira-code-cyrillic-ext-wght-normal.woff2')}") format("woff2"); font-weight: 300 700; unicode-range: U+0460-052F; }
+h1, h2, h3 { font-family: "Fira Code", Menlo, "Courier New", monospace; font-variant-ligatures: none; font-weight: 600; line-height: 1.2; color: #1B1E2B; break-after: avoid; }
 h1 { font-size: 20pt; margin: 0 0 8pt; color: #7B2D8E; }
 h2 { font-size: 14pt; margin: 18pt 0 6pt; border-bottom: 1px solid #E2E4EB; padding-bottom: 3pt; }
 h3 { font-size: 11.5pt; margin: 12pt 0 4pt; }

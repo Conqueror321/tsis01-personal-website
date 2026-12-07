@@ -10,13 +10,14 @@
     }
   }
 
-  /* Mobile menu: the rail panel opens below the top bar; Escape closes it and returns focus. */
+  /* Phones: tabs, language switcher and theme toggle sit in a panel under the top bar.
+     Escape closes it and returns focus to the button. */
   function initMenu() {
     var button = document.querySelector('.menu-button');
     if (!button) return;
     var panel = document.getElementById(button.getAttribute('aria-controls'));
     if (!panel) return;
-    var desktop = window.matchMedia('(min-width: 64em)');
+    var desktop = window.matchMedia('(min-width: 48em)');
 
     function setOpen(open, returnFocus) {
       button.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -40,17 +41,14 @@
     else if (desktop.addListener) desktop.addListener(onChange);
   }
 
-  /* Theme toggle: the label names the theme the button switches to. */
+  /* Theme toggle: dark is the default, light is opt-in (FR-13). The label names the theme the button switches to. */
   function initTheme() {
     var button = document.querySelector('.theme-toggle');
     if (!button) return;
     var root = document.documentElement;
-    var media = window.matchMedia('(prefers-color-scheme: dark)');
 
     function current() {
-      var saved = root.getAttribute('data-theme');
-      if (saved === 'dark' || saved === 'light') return saved;
-      return media.matches ? 'dark' : 'light';
+      return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     }
     function updateLabel() {
       button.textContent = current() === 'dark' ? button.getAttribute('data-label-light') : button.getAttribute('data-label-dark');
@@ -62,11 +60,6 @@
       store('theme', next);
       updateLabel();
     });
-    var onChange = function () {
-      if (!root.hasAttribute('data-theme')) updateLabel();
-    };
-    if (media.addEventListener) media.addEventListener('change', onChange);
-    else if (media.addListener) media.addListener(onChange);
     updateLabel();
   }
 

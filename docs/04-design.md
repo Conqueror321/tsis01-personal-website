@@ -18,7 +18,7 @@ Editable source: `docs/uml/sitemap.mmd`.
 
 ## 2. Low-fidelity wireframes
 
-Desktop (≥ 1024 px) uses a fixed left rail for identity, navigation and settings, and one reading column. Mobile (< 1024 px) uses a top bar; the rail content moves into a panel opened by the "Menu" button.
+These are the iteration-1 wireframes (structure and content order, which v2 keeps); the v2 visual layout is in §5. Desktop (≥ 1024 px) uses a fixed left rail for identity, navigation and settings, and one reading column. Mobile (< 1024 px) uses a top bar; the rail content moves into a panel opened by the "Menu" button.
 
 {{svg docs/wireframes/desktop.svg | Wireframe: desktop Home (docs/wireframes/desktop.svg)}}
 
@@ -125,23 +125,56 @@ The form validates on submit, shows messages in the page language next to each f
 
 {{mermaid docs/uml/sitemap.mmd | Sitemap (source: docs/uml/sitemap.mmd)}}
 
-## 5. Visual design
+## 5. Visual design (v2 — "contest scoreboard")
 
-The design follows the subject: Dastan works on text that mixes Kazakh, Russian and Latin script, and the site itself must be trilingual. The one memorable element is a **code-switching specimen** on the Home page: a sentence that mixes scripts, each word underlined with a colour and a line style for its language. Everything else stays quiet.
+**Why v2 exists.** The first visual design (v1, calm serif with a left rail, kept in §2 and §8 as iteration 1) was rejected by me after seeing it running: it looked like a generic academic page and said nothing about competitive programming, which is the strongest part of my profile. I surveyed 24 portfolios on onepagelove.com (16 with style data, see `ai-evidence/`), compared four directions (dark contest scoreboard, bento grid, editorial dossier, big-type minimal) and chose the **contest scoreboard**: the site reads like a Codeforces / ICPC contest in which every page is a problem.
 
-| Token | Light | Dark | Use |
-|-------|-------|------|-----|
-| `--paper` | `#FBFBFD` | `#13141C` | background |
-| `--ink` | `#1B1E2B` | `#E8E8F0` | text |
-| `--slate` | `#565C70` | `#A3A7B8` | secondary text |
-| `--rule` | `#E2E4EB` | `#2A2C3A` | hairlines, borders |
-| `--violet` | `#7B2D8E` | `#CFA3E0` | accent, links, focus ring (Codeforces "Candidate Master" violet) |
-| `--violet-tint` | `#F3EAF6` | `#2A2035` | active nav background, specimen panel |
-| `--script-kk/ru/en/lat` | violet `#7B2D8E` / blue `#1F57B8` / teal `#0B7480` / orange `#A9500B` | lighter tints | specimen underlines (each also has its own line style, so colour is never the only cue) |
+| Token | Dark (default) | Light ("printed standings") | Use |
+|-------|----------------|-----------------------------|-----|
+| `--ground` | `#0E1422` | `#F6F7FA` | page background — contest-night navy, deliberately not black |
+| `--panel` / `--panel-2` | `#151C2E` / `#1B2439` | `#FFFFFF` / `#EEF1F6` | header, tables, cards, inputs / hover and current tab |
+| `--line` | `#283350` | `#D9DEE8` | hairlines and table borders |
+| `--text` / `--muted` | `#E7EAF3` / `#94A0B8` | `#141A2A` / `#556079` | text / secondary text |
+| `--accept` | `#43D17F` | `#137A43` | **only** "Accepted" verdicts (judge green) |
+| `--pending` | `#F3B94D` | `#8A5B00` | **only** "Running" / "Testing…" |
+| `--cm` | `#CB86E6` | `#8A2BA6` | rating badge, links, focus ring, primary button (Codeforces Candidate Master violet) |
+| `--error` | `#FF8A80` | `#B3261E` | form errors |
 
-- **Type:** Literata (serif, variable) for the name, headings and the specimen; Golos Text (sans, variable) for body and interface. Both verified to contain all Kazakh letters ә ғ қ ң ө ұ ү һ і (a glyph-table check rejected the first candidate, Unbounded). Scale from the classic typographic series: 15 / 18 / 21 / 24 / 36 / 48 / 60 px; body 18 px, line-height 1.6, measure ≤ 66 characters; left-aligned everywhere.
-- **Layout:** fixed left rail (identity, nav, language, theme) and one left-aligned reading column on desktop; a top bar and a menu panel on mobile. Lists of facts are definition lists with hairline rules, not cards. Timelines appear only where the content is a real sequence (education path, plans).
-- **Motion:** one orchestrated moment — the specimen underlines draw in one after another on page load (disabled under `prefers-reduced-motion`). The mobile menu panel animates open because it answers a tap.
+Each colour carries one meaning taken from the contest world, so the palette is not decoration: green = solved, amber = still running (my plans), violet = my actual rank colour.
+
+- **Type:** Fira Code (variable, OFL) for the name, headings, header prompt, problem tabs, standings table, labels and tags — ligatures switched off; Golos Text for paragraphs. Both verified by glyph-table check to contain all Kazakh letters. The check rejected JetBrains Mono and Martian Mono (missing ә ғ қ ң ұ һ), as it had rejected Unbounded for v1.
+- **Layout:** sticky header with a terminal prompt showing the real path (`dastan@kbtu:~/kk/projects$`), the language switcher as a segmented control and the theme toggle; below it Codeforces-style problem tabs (★ Home, A Education … E Contact) as the primary navigation. Home: hero (name, role, rating line with "Candidate Master" badge, summary), the **standings table** (rows A–E link to the pages, verdict column), the code-switching specimen as "Test 1" with Input / Output, and "Right now". Inner pages open with a problem-statement header ("A. Education" + verdict chip). The 404 page says "Wrong answer on test 404".
+- **Motion:** one orchestrated moment — on Home the verdict cells are "judged" one after another ("Testing…" → final verdict) with an overlay that never changes layout (CLS test T-17), disabled under `prefers-reduced-motion`.
+
+```
+DESKTOP — Home (v2)
+┌──────────────────────────────────────────────────────────────┐
+│ dastan@kbtu:~/kk$ ▌                    [ҚАЗ|РУС|ENG] [Light] │
+│ ★ Басты бет │ A Білім │ B Жобалар │ C Белсенділік │ D … │ E …  │
+├──────────────────────────────────────────────────────────────┤
+│ DASTAN KARBUZOV                                              │
+│ ML engineering intern, CS student at KBTU                    │
+│ rating 1991 (max)  [Candidate Master]                        │
+│ summary paragraph …                                          │
+│                                                              │
+│ Standings                                                    │
+│ ┌───┬──────────────┬──────────────┬─────────────────────────┐│
+│ │ # │ Problem      │ Verdict      │ Details                 ││
+│ │ A │ Education    │ ✓ Accepted   │ KBTU, 2028              ││
+│ │ B │ Projects     │ ✓ Accepted   │ 2 internships, 3 projects│
+│ │ C │ Activities   │ ✓ Accepted   │ ICPC 2026, CF 1991      ││
+│ │ D │ Plans        │ … Running    │ 2027 → after 2028       ││
+│ │ E │ Contact      │ Submit       │ E-mail, LinkedIn, GitHub││
+│ └───┴──────────────┴──────────────┴─────────────────────────┘│
+│ ┌ Test 1 ──────────────────────────────────────────────────┐ │
+│ │ Input: Сәлеметсіз бе, карта заблокирована … rakhmet      │ │
+│ │ Output: → card_support                                    │ │
+│ └──────────────────────────────────────────────────────────┘ │
+└──────────────────────────────────────────────────────────────┘
+
+MOBILE (v2): prompt shortened + [Menu]; tabs, switcher and theme move into the menu panel;
+the Details column of the standings is hidden below 480 px.
+```
 
 ## 6. Design decisions and trade-offs
 
@@ -163,13 +196,17 @@ Alternatives: PHP `mail()` (disabled on InfinityFree), SMTP from PHP (needs cred
 + Small (one file, no unused classes), full control over the trilingual typography, no dependency to audit.
 − More hand-written CSS to maintain. Mitigation: tokens at the top of the file; components named by role.
 
+**D6 — Dark theme by default (v2).**
++ The scoreboard metaphor and the colour meanings (judge green, testing amber) read best on a dark ground; it is the look the owner chose.
+− Ignores the visitor's OS preference on the first visit. Mitigation: the light "printed standings" theme is one click away and the choice is saved; both themes pass the axe contrast checks (T-11).
+
 **D5 — No authentication.** There is no private content, so a login would only add attack surface; the brief gives no credit for cosmetic logins.
 
 ## 7. Reuse and licences
 
 | Reused component | Use | Licence |
 |------------------|-----|---------|
-| Literata, Golos Text (via Fontsource) | Fonts, deployed | SIL OFL 1.1 — licence files shipped in `assets/fonts/` |
+| Fira Code, Golos Text (via Fontsource) | Fonts, deployed (Literata was used in v1 and removed) | SIL OFL 1.1 — licence files shipped in `assets/fonts/` |
 | Playwright | Browser tests (dev only) | Apache-2.0 |
 | axe-core / @axe-core/playwright | Accessibility tests (dev only) | MPL-2.0 |
 | marked | Markdown → HTML for the report PDFs (dev only) | MIT |

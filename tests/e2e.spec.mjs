@@ -487,6 +487,8 @@ test.describe('T-11 axe-core', () => {
       test(`T-11 [AC-16, AC-22, NFR-03] axe ${target.label} (${scheme}): no serious/critical violations`, async ({ page }, testInfo) => {
         test.skip(testInfo.project.name !== 'chromium', 'axe loop runs in chromium only; results are DOM/CSS based and the run stays short');
         await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+        // Dark is the default theme (FR-13); the light run uses the saved choice, as after a toggle.
+        if (scheme === 'light') await page.addInitScript(() => localStorage.setItem('theme', 'light'));
         // The root page redirects with JS; stub only root.js so the chooser itself can be scanned.
         if (target.root) await page.route('**/assets/js/root.js', (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
         const response = await page.goto(target.url);
@@ -547,21 +549,22 @@ test.describe('T-12 404 page', () => {
 // ---------- T-14: theme (AC-22, FR-13, NFR-03) ----------
 
 test.describe('T-14 theme', () => {
-  test('T-14 [AC-22, FR-13] dark scheme follows the OS; light OS stays light', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'dark' });
-    await page.goto(urlOf('en', 'home'));
-    await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.*/);
-    expect(await backgroundLuminance(page)).toBeLessThan(0.1);
-    await page.emulateMedia({ colorScheme: 'light' });
-    await page.goto(urlOf('en', 'home'));
-    expect(await backgroundLuminance(page)).toBeGreaterThan(0.8);
+  test('T-14 [AC-22, FR-13] dark is the default, whatever the OS prefers', async ({ page }) => {
+    for (const scheme of ['light', 'dark', 'no-preference']) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto(urlOf('en', 'home'));
+      await expect(page.locator('html'), `OS ${scheme}`).not.toHaveAttribute('data-theme', /.*/);
+      expect(await backgroundLuminance(page), `OS ${scheme}: dark background`).toBeLessThan(0.1);
+    }
   });
 
   for (const lang of LANGS) {
     test(`T-14 [AC-22, FR-13] ${lang}: theme toggle switches and the choice persists across a reload`, async ({ page }) => {
       const t = T[lang].ui;
-      await page.emulateMedia({ colorScheme: 'dark' });
+      // A light OS must not matter: the page starts dark and offers the light theme.
+      await page.emulateMedia({ colorScheme: 'light' });
       await page.goto(urlOf(lang, 'plans'));
+      expect(await backgroundLuminance(page)).toBeLessThan(0.1);
       await openMenuIfCollapsed(page, lang);
       const toLight = page.getByRole('button', { name: t.themeToLight, exact: true });
       await expect(toLight).toBeVisible();
@@ -579,7 +582,7 @@ test.describe('T-14 theme', () => {
       await openMenuIfCollapsed(page, lang);
       await page.getByRole('button', { name: t.themeToDark, exact: true }).click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-      await page.emulateMedia({ colorScheme: 'light' });
+      expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('dark');
       await page.goto(urlOf(lang, 'contact'));
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
       expect(await backgroundLuminance(page)).toBeLessThan(0.1);
@@ -616,14 +619,14 @@ test.describe('T-15 smoke', () => {
     const glyphs = await page.evaluate(async () => {
       await document.fonts.ready;
       const letters = 'әғқңөұүһі ӘҒҚҢӨҰҮҺІ';
-      await Promise.all([document.fonts.load(`16px "Golos Text"`, letters), document.fonts.load(`16px "Literata"`, letters)]);
+      await Promise.all([document.fonts.load(`16px "Golos Text"`, letters), document.fonts.load(`16px "Fira Code"`, letters)]);
       return {
         sans: document.fonts.check(`16px "Golos Text"`, letters),
-        serif: document.fonts.check(`16px "Literata"`, letters),
+        mono: document.fonts.check(`16px "Fira Code"`, letters),
         loaded: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family),
       };
     });
-    expect(glyphs.sans && glyphs.serif, `Kazakh letters in site fonts: ${JSON.stringify(glyphs)}`).toBe(true);
+    expect(glyphs.sans && glyphs.mono, `Kazakh letters in site fonts: ${JSON.stringify(glyphs)}`).toBe(true);
     expect(problems).toEqual([]);
   });
 });

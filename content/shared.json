@@ -29,6 +29,7 @@
     { "text": "can you help pls?", "script": "en" },
     { "text": "rakhmet", "script": "lat" }
   ],
+  "specimenOutput": "card_support",
   "stacks": {
     "freedom": ["Python", "PyTorch", "Hugging Face Transformers", "scikit-learn", "XLM-R", "mmBERT", "BGE-M3"],
     "nbk": ["React Native (Expo)", "TypeScript", "MinIO", "Speech-to-Text", "LLM APIs"],

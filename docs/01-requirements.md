@@ -67,7 +67,7 @@ Author: Dastan Karbuzov. AI assistance: Claude Code (model Claude Opus 5.5), see
 | FR-10 | The contact form validates name (1–80 chars), e-mail (`local@domain.tld`, no spaces, ≤ 254 chars) and message (10–2000 chars) in the current language and, when valid, opens the visitor's mail client with a pre-filled `mailto:` message. The e-mail address stays visible as a fallback for visitors without a mail client. | Should |
 | FR-11 | A primary navigation menu reaches every main page from every page; on narrow screens it collapses into a toggle button. | Must |
 | FR-12 | Unknown URLs show a three-language 404 page with links back to each home page. | Should |
-| FR-13 | The visitor can switch between light and dark themes; the default follows the operating system setting. | Could |
+| FR-13 | The visitor can switch between the dark (default) and light themes; the choice is saved. | Could |
 
 ## 7. Non-functional requirements
 
@@ -132,7 +132,7 @@ As a visitor, I want to know where Dastan is heading and to trust that the site 
 - AC-19 Given the deployed site, when I open `http://` or `https://` URLs, then HTTP redirects to HTTPS and the security headers listed in NFR-05 are present (checked in browser devtools).
 - AC-20 Given any built page, when I measure the transferred bytes including fonts, then the total is below 300 KB.
 - AC-21 Given the built site, when the privacy scan runs, then no phone number, e-mail other than the public one, or third-party resource URL is found.
-- AC-22 Given my OS is set to dark mode, when I open the site, then the dark theme is used, the theme button switches it, and text contrast stays ≥ 4.5:1 in both themes.
+- AC-22 Given a first visit (any OS setting), when I open the site, then the dark theme is used; the theme button switches to light, the choice persists across pages and reloads, and text contrast stays ≥ 4.5:1 in both themes.
 - AC-23 Given the deployed site, when I open every page in all three languages, then each returns 200, all assets load and Kazakh letters (ә ғ қ ң ө ұ ү һ і) render in the site font.
 
 ## 9. Traceability seed
@@ -167,4 +167,5 @@ The full requirement → test mapping with results is in `05-testing.md`.
 |---------|--------|--------|
 | 1.0 | First baseline: 13 FR, 9 NFR, 8 US, 17 AC. | Me |
 | 1.1 | Privacy wording fixed (host cookie, localStorage); exact security headers in NFR-05; NFR-01 test widths aligned to 320 px; NFR-02 tightened to 1 click; validation rules for FR-10; first-visit behaviour in FR-09/AC-04; Lighthouse preset and font weight in NFR-06; NFR-03 reworded to "targets AA" and both themes; US-09 with AC-18…AC-23 so every NFR is testable. | AI review E1, accepted by me |
+| 1.2 | FR-13 / AC-22: dark theme is now the default (redesign after the student rejected v1's look, see `04-design.md` §9). | Me |
 | 1.1 | Rejected from E1: a separate early "test upload" backlog item — merged into BL-14 because the build is static and the risk is covered by AC-19/AC-23. | Me |

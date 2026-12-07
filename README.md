@@ -64,5 +64,5 @@ No passwords or FTP credentials are stored in this repository.
 
 - **Code** (`src/`, `tests/`, `tools/`): MIT — see `LICENSE`.
 - **Text content** (`content/`, `docs/`): © 2026 Dastan Karbuzov, all rights reserved.
-- **Fonts:** Literata and Golos Text, SIL Open Font License 1.1 (`src/assets/fonts/OFL-*.txt`), obtained via Fontsource.
+- **Fonts:** Fira Code and Golos Text, SIL Open Font License 1.1 (`src/assets/fonts/OFL-*.txt`), obtained via Fontsource.
 - **Development tools (not deployed):** Playwright (Apache-2.0), axe-core (MPL-2.0), marked (MIT), mermaid (MIT).

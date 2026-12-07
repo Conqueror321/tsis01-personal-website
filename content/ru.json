@@ -17,7 +17,11 @@
     "footerPrivacy": "Конфиденциальность",
     "external": "откроется на другом сайте",
     "updated": "Обновлено: декабрь 2026",
-    "chooseLanguage": "Выберите язык"
+    "chooseLanguage": "Выберите язык",
+    "verdictAccepted": "Принято",
+    "verdictRunning": "Выполняется",
+    "verdictSubmit": "Отправить",
+    "verdictTesting": "Тестируется…"
   },
   "nav": {
     "home": "Главная",
@@ -49,7 +53,24 @@
         { "label": "Создаю", "text": "AL140 — iOS-приложение для подготовки к ЕНТ" }
       ],
       "ctaProjects": "Смотреть проекты",
-      "ctaContact": "Связаться со мной"
+      "ctaContact": "Связаться со мной",
+      "standingsHeading": "Положение",
+      "standingsCaption": "Мой профиль как контест: каждая задача — страница",
+      "colProblem": "Задача",
+      "colVerdict": "Вердикт",
+      "colDetails": "Подробности",
+      "rating": "рейтинг 1991 (макс.)",
+      "badge": "Candidate Master",
+      "testLabel": "Тест 1",
+      "inputLabel": "Входные данные",
+      "outputLabel": "Выходные данные",
+      "details": {
+        "education": "КБТУ, 2028",
+        "projects": "2 стажировки, 3 проекта",
+        "activities": "ICPC 2026, Codeforces 1991",
+        "plans": "2027 → после 2028",
+        "contact": "Почта, LinkedIn, GitHub"
+      }
     },
     "education": {
       "title": "Образование — Дастан Карбузов",
@@ -244,7 +265,7 @@
     "notFound": {
       "title": "Страница не найдена — Дастан Карбузов",
       "description": "Запрошенная страница не существует.",
-      "heading": "Страница не найдена",
+      "heading": "Неправильный ответ на тесте 404",
       "text": "Такого адреса нет. Возможно, в нём опечатка или страница была перемещена.",
       "back": "На главную"
     }
