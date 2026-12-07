@@ -14,7 +14,9 @@
     "test:static": "node tests/static.mjs",
     "test:e2e": "playwright test",
     "test": "npm run build && npm run test:static && npm run test:e2e",
-    "docs": "node tools/build-docs.mjs"
+    "docs": "node tools/build-docs.mjs",
+    "release": "npm run build && rm -rf release && mkdir -p release && cd dist && zip -qrX ../release/dastan-karbuzov-site-v1.0.0.zip . -x \"*.DS_Store\"",
+    "screenshots": "node tools/screenshots.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

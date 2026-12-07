@@ -15,8 +15,8 @@
   --script-en: #0b7480;
   --script-lat: #a9500b;
 
-  --font-serif: "Literata", Georgia, "Times New Roman", serif;
-  --font-sans: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Literata", "Literata Fallback", Georgia, "Times New Roman", serif;
+  --font-sans: "Golos Text", "Golos Text Fallback", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   /* Classic typographic scale: 15 / 18 / 21 / 24 / 36 / 48 / 60 px */
   --fs-15: 0.9375rem;
@@ -98,7 +98,7 @@
   font-family: "Golos Text";
   font-style: normal;
   font-weight: 400 700;
-  font-display: swap;
+  font-display: optional;
   src: url("../fonts/golos-text-cyrillic-ext-wght-normal.woff2") format("woff2");
   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
@@ -106,7 +106,7 @@
   font-family: "Golos Text";
   font-style: normal;
   font-weight: 400 700;
-  font-display: swap;
+  font-display: optional;
   src: url("../fonts/golos-text-cyrillic-wght-normal.woff2") format("woff2");
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
@@ -114,9 +114,52 @@
   font-family: "Golos Text";
   font-style: normal;
   font-weight: 400 700;
-  font-display: swap;
+  font-display: optional;
   src: url("../fonts/golos-text-latin-wght-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Metric-matched fallbacks (D-02): until the web fonts load, text is set in a local font scaled to the
+   same average width (size-adjust, measured on the site's KK/RU/EN text) and the same vertical metrics
+   (Literata ascent 1177 / descent 308, Golos Text 980 / 220 per 1000 units, line gap 0; each override is
+   divided by size-adjust). Bold faces also serve weight 600. Short Literata headings then swap without
+   moving; long Golos Text paragraphs can still re-wrap by a line, so Golos Text uses font-display: optional
+   (a page that started in the fallback keeps it; the cached font is used from the next page on). */
+@font-face {
+  font-family: "Literata Fallback";
+  font-weight: 400;
+  src: local("Georgia");
+  size-adjust: 105.9%;
+  ascent-override: 111.14%;
+  descent-override: 29.08%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Literata Fallback";
+  font-weight: 700;
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  size-adjust: 95.4%;
+  ascent-override: 123.38%;
+  descent-override: 32.29%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Golos Text Fallback";
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  size-adjust: 106.6%;
+  ascent-override: 91.93%;
+  descent-override: 20.64%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Golos Text Fallback";
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  size-adjust: 100.7%;
+  ascent-override: 97.32%;
+  descent-override: 21.85%;
+  line-gap-override: 0%;
 }
 
 /* ---------- Base ---------- */
@@ -950,10 +993,12 @@ html:not(.js) .contact-form-block {
   gap: 0 1.5rem;
 }
 
-/* 44 px touch targets for stand-alone links on small screens */
+/* 44 px touch targets for stand-alone links on small screens. The e-mail placeholder gets the same box,
+   so replacing it with the link (main.js) does not shift the rows below (D-02). */
 @media (max-width: 63.99em) {
   .site-footer a,
   .facts a,
+  .facts .email,
   .entry__link a {
     display: inline-flex;
     align-items: center;

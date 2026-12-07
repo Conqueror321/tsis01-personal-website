@@ -1,0 +1,4 @@
+    Error: en/projects: CLS 0.0195; shifts [{"t":1042,"value":0.01803083967135932,"nodes":["li","li","li"]},{"t":1116,"value":0.0014305548864430898,"nodes":["h1.page-title","h2","h3"]}]
+    Error: ru/contact: CLS 0.0281; shifts [{"t":515,"value":0.0073079283691092345,"nodes":["section.section.contact-form-block","div.facts__row","div.facts__row"]},{"t":1120,"value":0.019645803563402894,"nodes":["section.section","section.section.contact-form-block"]},{"t":1209,"value":0.0011193309895277262,"nodes":["h1.page-title","h2","h2"]}]
+    Error: kk/home: CLS 0.0343; shifts [{"t":998,"value":0.003309659198616633,"nodes":["h1.display","span.tok.tok--ru","h2","span.tok.tok--lat"]},{"t":1197,"value":0.009058244756778579,"nodes":["section.section"]},{"t":1363,"value":0.021928975531774315,"nodes":["span.tok.tok--ru","span.tok.tok--kk","p.specimen__text","span.tok.tok--lat"]}]
+  3 failed

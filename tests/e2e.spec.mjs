@@ -627,3 +627,46 @@ test.describe('T-15 smoke', () => {
     expect(problems).toEqual([]);
   });
 });
+
+// ---------- T-17: layout stability under mobile throttling (NFR-06, AC-20; regression test for D-02) ----------
+
+const CLS_PAGES = [
+  ['kk', 'home'],
+  ['ru', 'contact'],
+  ['en', 'projects'],
+];
+
+test.describe('T-17 layout shift', () => {
+  for (const [lang, id] of CLS_PAGES) {
+    test(`T-17 [NFR-06, AC-20] ${lang}/${id}: CLS < 0.01 on first load (412×823, 150 ms, 1.6 Mbps, 4× CPU)`, async ({ browser }, testInfo) => {
+      test.skip(testInfo.project.name !== 'chromium', 'CDP network/CPU throttling and the layout-shift API are Chromium-only');
+      const context = await browser.newContext({ viewport: { width: 412, height: 823 }, deviceScaleFactor: 2 });
+      try {
+        const page = await context.newPage();
+        const cdp = await context.newCDPSession(page);
+        await cdp.send('Network.enable');
+        await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 750e3 / 8 });
+        await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+        await page.addInitScript(() => {
+          window.__shifts = [];
+          new PerformanceObserver((list) => {
+            for (const e of list.getEntries()) {
+              if (e.hadRecentInput) continue;
+              const nodes = e.sources.map((s) => (s.node ? (s.node.nodeType === 3 ? s.node.parentElement : s.node) : null))
+                .map((n) => (n ? `${n.tagName.toLowerCase()}${n.className ? `.${String(n.className).trim().replace(/\s+/g, '.')}` : ''}` : '(removed)'));
+              window.__shifts.push({ t: Math.round(e.startTime), value: e.value, nodes });
+            }
+          }).observe({ type: 'layout-shift', buffered: true });
+        });
+        await page.goto(urlOf(lang, id), { waitUntil: 'networkidle' });
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(1000);
+        const shifts = await page.evaluate(() => window.__shifts);
+        const cls = shifts.reduce((sum, s) => sum + s.value, 0);
+        expect(cls, `${lang}/${id}: CLS ${cls.toFixed(4)}; shifts ${JSON.stringify(shifts)}`).toBeLessThan(0.01);
+      } finally {
+        await context.close();
+      }
+    });
+  }
+});

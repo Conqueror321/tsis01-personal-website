@@ -1,0 +1,9 @@
+PERF /kk/index.html {"lcp":496,"cls":"0.000","fcp":496,"bytes":200}
+PERF /ru/contact.html {"lcp":504,"cls":"0.000","fcp":504,"bytes":179}
+PERF /en/projects.html {"lcp":508,"cls":"0.000","fcp":508,"bytes":125}
+PERF /kk/index.html {"lcp":484,"cls":"0.000","fcp":484,"bytes":200}
+PERF /ru/contact.html {"lcp":484,"cls":"0.000","fcp":484,"bytes":179}
+PERF /en/projects.html {"lcp":488,"cls":"0.000","fcp":488,"bytes":125}
+PERF /kk/index.html {"lcp":496,"cls":"0.000","fcp":496,"bytes":200}
+PERF /ru/contact.html {"lcp":480,"cls":"0.000","fcp":480,"bytes":179}
+PERF /en/projects.html {"lcp":488,"cls":"0.000","fcp":488,"bytes":125}
