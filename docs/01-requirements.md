@@ -63,7 +63,7 @@ Author: Dastan Karbuzov. AI assistance: Claude Code (model Claude Opus 5.5), see
 | FR-06 | The Plans page describes future study and career plans. | Must |
 | FR-07 | The Contact page provides professional links (GitHub, LinkedIn, e-mail) and a short privacy statement. | Must |
 | FR-08 | Every page offers a language switcher (Қазақша / Русский / English) that opens the **same page** in the chosen language. | Must |
-| FR-09 | The site remembers the visitor's chosen language and the root URL sends returning visitors to it; first-time visitors are matched by browser language (kk → ru → en), defaulting to Kazakh. Without JavaScript or with blocked storage the root page shows three plain language links. | Should |
+| FR-09 | The site remembers the visitor's chosen language and the root URL sends returning visitors to it; first-time visitors are matched by browser language (kk → ru → en), defaulting to Kazakh. If storage is blocked, the browser language is used; without JavaScript the root page shows three plain language links. | Should |
 | FR-10 | The contact form validates name (1–80 chars), e-mail (`local@domain.tld`, no spaces, ≤ 254 chars) and message (10–2000 chars) in the current language and, when valid, opens the visitor's mail client with a pre-filled `mailto:` message. The e-mail address stays visible as a fallback for visitors without a mail client. | Should |
 | FR-11 | A primary navigation menu reaches every main page from every page; on narrow screens it collapses into a toggle button. | Must |
 | FR-12 | Unknown URLs show a three-language 404 page with links back to each home page. | Should |
