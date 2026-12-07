@@ -18,7 +18,13 @@ Editable source: `docs/uml/sitemap.mmd`.
 
 ## 2. Low-fidelity wireframes
 
-Desktop (≥ 1024 px) uses a fixed left rail for identity, navigation and settings, and one reading column. Mobile (< 1024 px) uses a top bar; the rail content moves into a panel opened by the "Menu" button. Images: `docs/wireframes/desktop.svg`, `docs/wireframes/mobile.svg`.
+Desktop (≥ 1024 px) uses a fixed left rail for identity, navigation and settings, and one reading column. Mobile (< 1024 px) uses a top bar; the rail content moves into a panel opened by the "Menu" button.
+
+{{svg docs/wireframes/desktop.svg | Wireframe: desktop Home (docs/wireframes/desktop.svg)}}
+
+{{svg docs/wireframes/mobile.svg | Wireframe: mobile Home and open menu (docs/wireframes/mobile.svg)}}
+
+ASCII versions, including the Education/Plans layout:
 
 ```
 DESKTOP — Home                                   MOBILE — Home            MOBILE — menu open
@@ -103,12 +109,21 @@ The form validates on submit, shows messages in the page language next to each f
 
 ## 4. UML models (editable Mermaid sources in `docs/uml/`)
 
-- **Sequence diagram — language switching and root redirect:** `sequence-language-switch.mmd`
-- **Sequence diagram — contact form:** `sequence-contact-form.mmd`
-- **Class / component diagram — build pipeline and browser modules:** `class-components.mmd`
-- **Sitemap:** `sitemap.mmd`
+### 4.1 Sequence diagram — language switching and root redirect
 
-The rendered diagrams are embedded in `01_Report.pdf`.
+{{mermaid docs/uml/sequence-language-switch.mmd | Sequence diagram: root redirect and same-page language switching (source: docs/uml/sequence-language-switch.mmd)}}
+
+### 4.2 Sequence diagram — contact form
+
+{{mermaid docs/uml/sequence-contact-form.mmd | Sequence diagram: contact form validation and mailto hand-off (source: docs/uml/sequence-contact-form.mmd)}}
+
+### 4.3 Class / component diagram — build pipeline and browser modules
+
+{{mermaid docs/uml/class-components.mmd | Class/component diagram (source: docs/uml/class-components.mmd)}}
+
+### 4.4 Sitemap diagram
+
+{{mermaid docs/uml/sitemap.mmd | Sitemap (source: docs/uml/sitemap.mmd)}}
 
 ## 5. Visual design
 

@@ -5,7 +5,9 @@
   "description": "Three-language (KK/RU/EN) personal website of Dastan Karbuzov — KBTU Software Engineering TSIS #01",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node src/build.mjs",
     "serve": "node tools/serve.mjs",
@@ -13,5 +15,11 @@
     "test:e2e": "playwright test",
     "test": "npm run build && npm run test:static && npm run test:e2e",
     "docs": "node tools/build-docs.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "marked": "^18.4.0",
+    "mermaid": "^12.4.1"
   }
 }

@@ -13,7 +13,7 @@ sequenceDiagram
     C->>MSG: read messages for page language
     C->>C: validate name (1–80), e-mail (pattern, ≤254), message (10–2000)
     alt one or more fields invalid
-        C->>F: set aria-invalid, write message into each field's error <p> (textContent)
+        C->>F: set aria-invalid, write message into each field's error paragraph (textContent)
         C->>F: show error summary, focus first invalid field
         F-->>V: errors in Kazakh / Russian / English
     else all valid
@@ -22,4 +22,4 @@ sequenceDiagram
         C->>F: show success status (role="status")
         MC-->>V: new e-mail draft, visitor decides to send
     end
-    Note over F,MC: No request is sent to the web server; nothing is stored.
+    Note over F,MC: No request is sent to the web server, nothing is stored.
