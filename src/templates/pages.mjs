@@ -12,9 +12,12 @@ function facts(rows, className = 'facts') {
 ${rows.map(([dt, dd]) => html`<div class="facts__row"><dt>${dt}</dt><dd>${dd}</dd></div>\n`)}</dl>`;
 }
 
-/** Spans separated by a CSS middle dot: role · period · place. */
+/** First part on its own line (role or degree), the rest joined with commas below it. */
 function meta(parts) {
-  return html`<p class="entry__meta">${parts.filter(Boolean).map((part) => html`<span>${part}</span>`)}</p>`;
+  const [first, ...rest] = parts.filter(Boolean);
+  return html`<p class="entry__meta"><span class="entry__primary">${first}</span>${
+    rest.length ? html`<span class="entry__secondary">${rest.join(', ')}</span>` : ''
+  }</p>`;
 }
 
 function pageHeader(p) {

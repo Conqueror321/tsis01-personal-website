@@ -184,3 +184,14 @@ Recorded during implementation with screenshots in `docs/evidence/`.
 | # | Observation | Change |
 |---|-------------|--------|
 | 1 | Display font candidate Unbounded lacks Kazakh letters (glyph check). | Replaced by Literata before any code was written. |
+| 2 | v1 (AI output): entry meta lines joined with middle dots ("role · period · place") read as template chrome. | Role/degree on its own line, period and place on a second line joined by a comma. |
+| 3 | v1: the active navigation item had two markers (tint and a dot). | Removed the dot; tint, colour and weight remain. |
+| 4 | v1: page title (48 px) too close to section headings (36 px) on desktop. | Page title raised to 60 px on desktop. |
+| 5 | v1 at 360 px: "Закрыть меню" button forced the name in the top bar onto two lines; first fix (no-wrap) truncated the name. | Shorter close labels (Жабу / Закрыть / Close); the open/closed state is announced by `aria-expanded`. |
+| 6 | Checked: Kazakh letters render in Literata and Golos Text in both themes; specimen readable at 360 px. | No change. |
+
+{{img docs/evidence/local-home-en-desktop.png | Home page, English, desktop 1440 px, light theme}}
+
+{{img docs/evidence/local-home-kk-desktop-dark.png | Home page, Kazakh, desktop, dark theme (follows OS setting)}}
+
+{{img docs/evidence/local-home-kk-mobile.png | Home page, Kazakh, mobile 360 px}}

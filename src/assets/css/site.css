@@ -263,6 +263,10 @@ a:hover {
   line-height: 1.15;
   color: var(--ink);
   text-decoration: none;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .rail__panel {
@@ -300,6 +304,8 @@ a:hover {
   background: transparent;
   color: var(--ink);
   font: 600 var(--fs-15) / 1.2 var(--font-sans);
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
 }
 
@@ -349,15 +355,6 @@ a:hover {
   background: var(--violet-tint);
   color: var(--violet);
   font-weight: 600;
-}
-
-.site-nav__list a[aria-current="page"]::after {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-left: auto;
-  border-radius: 50%;
-  background: currentColor;
 }
 
 /* Language switcher */
@@ -428,6 +425,7 @@ a:hover {
 
   .rail__name {
     font-size: var(--fs-24);
+    white-space: normal;
   }
 
   .js .menu-button {
@@ -510,7 +508,7 @@ a:hover {
   }
 
   .page-title {
-    font-size: var(--fs-48);
+    font-size: var(--fs-60);
   }
 
   .lede {
@@ -684,10 +682,13 @@ a:hover {
   color: var(--slate);
 }
 
-.entry__meta span + span::before {
-  content: "·";
-  content: "·" / "";
-  margin: 0 0.5em;
+.entry__meta span {
+  display: block;
+}
+
+.entry__primary {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .entry__points {
